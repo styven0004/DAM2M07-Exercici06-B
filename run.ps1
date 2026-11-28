@@ -50,6 +50,11 @@ $MAVEN_OPTS += " -Xdock:icon=./target/classes/icons/iconOSX.png" # Si necessites
 Write-Output "Setting MAVEN_OPTS to: $MAVEN_OPTS"
 Write-Output "Main Class: $mainClass"
 
+if ($action -eq "clean") {
+    mvn clean
+    exit 0
+}
+
 if ($action -eq "build") {
     Write-Output "Generating JAR file with all dependencies..."
     mvn clean package -DskipTests=true
@@ -71,6 +76,8 @@ if ($action -eq "build") {
     Write-Output "Exec args: $($execArgs -join ' ')"
 
     # Executa la comanda mvn
-    mvn clean test-compile exec:java $execArgs
+    # NO fem 'clean': a Windows, si ja hi ha un client/servidor obert, els fitxers
+    # de target\classes (p.ex. icons\icon.png) estan bloquejats i 'clean' falla.
+    # Si vols netejar manualment: .\run.ps1 com.client.Main clean
+    mvn test-compile exec:java $execArgs
 }
-
