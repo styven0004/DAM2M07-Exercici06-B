@@ -56,5 +56,5 @@ else
     echo "Exec args: $execArg"
 
     # Execute mvn command
-    mvn clean test-compile exec:java $execArg -X
+    mvn test-compile exec:java $execArg
 fi
